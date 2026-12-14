@@ -103,11 +103,8 @@ Segments are based on total units purchased.
 
 ---
 
-## 📁 Repository
-
 - `Business Questions.sql`: all 16 queries
 - `sales_transaction.csv`, `customer_profiles.csv`, `product_inventory.csv`: raw data
-- `README.md`
 
 ## 🚀 Tech Stack
 
