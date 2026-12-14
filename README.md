@@ -86,7 +86,7 @@ Contains product information.
 
 ---
 
-# 1. Identify Duplicate Records
+## 1. Identify Duplicate Records
 
 ### 🎯 Business Objective
 
@@ -112,7 +112,7 @@ Implement primary keys and automated validation rules to prevent duplicate trans
 
 ---
 
-# 2. Identify Product Price Discrepancies
+## 2. Identify Product Price Discrepancies
 
 ### 🎯 Business Objective
 
@@ -135,7 +135,7 @@ Maintain a centralized pricing system and synchronize product prices regularly.
 
 ---
 
-# 3. Replace Missing Values
+## 3. Replace Missing Values
 
 ### 🎯 Business Objective
 
@@ -158,7 +158,7 @@ Introduce mandatory validation during customer registration.
 
 ---
 
-# 4. Clean Transaction Date
+## 4. Clean Transaction Date
 
 ### 🎯 Business Objective
 
@@ -181,7 +181,7 @@ Always store dates using SQL DATE or DATETIME data types.
 
 ---
 
-# 5. Product-wise Sales Performance
+## 5. Product-wise Sales Performance
 
 ### 🎯 Business Objective
 
@@ -203,7 +203,7 @@ Increase inventory and marketing efforts for top-performing products.
 
 ---
 
-# 6. Customer Purchase Frequency
+## 6. Customer Purchase Frequency
 
 ### 🎯 Business Objective
 
@@ -225,7 +225,7 @@ Develop loyalty programs to increase repeat purchases.
 
 ---
 
-# 7. Product Category Performance
+## 7. Product Category Performance
 
 ### 🎯 Business Objective
 
@@ -248,7 +248,7 @@ Allocate marketing budgets based on category performance.
 
 ---
 
-# 8. Top 10 Revenue-Generating Products
+## 8. Top 10 Revenue-Generating Products
 
 ### 🎯 Business Objective
 
@@ -271,7 +271,7 @@ Maintain adequate stock levels and prioritize these products in promotions.
 
 ---
 
-# 9. Bottom 10 Products by Units Sold
+## 9. Bottom 10 Products by Units Sold
 
 ### 🎯 Business Objective
 
@@ -295,7 +295,7 @@ Consider discounts, bundling, or reducing inventory for slow-moving products.
 
 ---
 
-# 10. Daily Sales Trend
+## 10. Daily Sales Trend
 
 ### 🎯 Business Objective
 
@@ -318,7 +318,7 @@ Identify high-performing days to optimize promotions and inventory planning.
 
 ---
 
-# 11. Month-over-Month Sales Growth
+## 11. Month-over-Month Sales Growth
 
 ### 🎯 Business Objective
 
@@ -342,7 +342,7 @@ Investigate the reasons behind declining months and replicate strategies from hi
 
 ---
 
-# 12. High-Value Customers
+## 12. High-Value Customers
 
 ### 🎯 Business Objective
 
@@ -365,7 +365,7 @@ Introduce VIP rewards and personalized marketing campaigns to retain these custo
 
 ---
 
-# 13. Low-Frequency Customers
+## 13. Low-Frequency Customers
 
 ### 🎯 Business Objective
 
@@ -388,11 +388,11 @@ Launch re-engagement campaigns, discounts, and personalized offers to increase r
 
 ---
 
-# 14. Repeat Purchase Analysis
+## 14. Repeat Purchase Analysis
 
 ### 🎯 Business Objective
 
-Identify customers repeatedly purchasing the same products.
+Identify customers who repeatedly purchase the same products.
 
 ### 🛠 SQL Concepts Used
 
@@ -410,7 +410,7 @@ Leverage personalized recommendations, subscriptions, and cross-selling opportun
 
 ---
 
-# 15. Customer Loyalty Analysis
+## 15. Customer Loyalty Analysis
 
 ### 🎯 Business Objective
 
@@ -434,7 +434,7 @@ Reward long-term customers with exclusive benefits and loyalty incentives.
 
 ---
 
-# 16. Customer Segmentation
+## 16. Customer Segmentation
 
 ### 🎯 Business Objective
 
