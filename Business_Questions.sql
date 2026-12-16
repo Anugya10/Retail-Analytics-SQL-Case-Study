@@ -1,16 +1,8 @@
--- =====================================================================
--- Retail Sales Analysis using SQL  (MySQL 8)
--- Tables: sales_transaction, customer_profiles, product_inventory
--- Note: MySQL needs a SPACE after "--" for a comment, so every comment
---       below is written as "-- " (the original "--1." lines were errors).
--- =====================================================================
-
 -- ---------------------------------------------------------------------
 -- PART 1: DATA CLEANING
 -- ---------------------------------------------------------------------
 
--- Q1. Identify duplicates in sales_transaction, keep only unique rows,
---     drop the original table and rename the new one.
+-- Q1. Identify duplicates in sales_transaction; keep only unique rows, drop the original table and rename the new one.
 
 -- 1a. Find duplicated TransactionIDs
 SELECT TransactionID, COUNT(*) AS cnt
@@ -39,8 +31,7 @@ ADD PRIMARY KEY (TransactionID);
 SELECT COUNT(*) AS rows_after FROM sales_transaction;   -- 5,000
 
 
--- Q2. Find price differences between sales_transaction and
---     product_inventory, and fix them.
+-- Q2. Find price differences between sales_transaction and product_inventory, and fix them.
 
 -- 2a. Rows where the sale price differs from the inventory price
 SELECT s.TransactionID,
@@ -68,9 +59,7 @@ JOIN product_inventory p ON s.ProductID = p.ProductID
 WHERE s.Price <> p.Price;
 
 
--- Q3. Find NULL values and replace them with 'Unknown'.
---     (The Workbench import wizard can load blanks as '' instead of NULL,
---      so both are checked.)
+-- Q3. Find NULL values and replace them with 'Unknown'. (The Workbench import wizard can load blanks as '' instead of NULL, so both are checked.)
 
 -- 3a. Count missing locations
 SELECT COUNT(*) AS missing_location
@@ -177,8 +166,7 @@ LIMIT 10;
 
 
 -- Q10. Daily sales trend.
---      FIX: grouped on the real DATE column. The original grouped the TEXT
---      column, so ORDER BY sorted as text ('31/05/23' came before '28/07/23').
+--      FIX: grouped on the real DATE column. The original grouped the TEXT column, so ORDER BY sorted as text ('31/05/23' came before '28/07/23').
 SELECT TransactionDate                           AS DateTrans,
        COUNT(TransactionID)                      AS Transaction_count,
        SUM(QuantityPurchased)                    AS TotalUnitsSold,
@@ -189,8 +177,7 @@ ORDER BY DateTrans DESC;
 
 
 -- Q11. Month-on-month sales growth.
---      FIX: grouped by year-month (not MONTH() alone, which would merge
---      the same month of different years) and uses the DATE column.
+--      FIX: grouped by year-month (not MONTH() alone, which would merge the same month of different years) and uses the DATE column.
 WITH monthly AS (
     SELECT DATE_FORMAT(TransactionDate, '%Y-%m')       AS month,
            ROUND(SUM(Price * QuantityPurchased), 2)    AS total_sales
@@ -238,8 +225,7 @@ ORDER BY TimesPurchased DESC;
 
 
 -- Q15. Customer loyalty: days between first and last purchase.
---      FIX: now uses the corrected DATE column (with the CAST version the
---      gaps came out as ~11,000 days).
+--      FIX: now uses the corrected DATE column (with the CAST version the gaps came out as ~11,000 days).
 SELECT CustomerID,
        MIN(TransactionDate)                                    AS FirstPurchase,
        MAX(TransactionDate)                                    AS LastPurchase,
