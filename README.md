@@ -29,7 +29,9 @@ The retail company has seen stagnant growth and declining customer engagement. M
 | 1 | Duplicate transactions | `GROUP BY` + `HAVING COUNT(*) > 1`, rebuild with `SELECT DISTINCT` | **2 duplicates** removed (TransactionIDs 4999 and 5000): 5,002 → 5,000 rows |
 | 2 | Price mismatch vs inventory | `JOIN` + `UPDATE` to inventory price | **20 rows**, all for **Product 51**, recorded at 9,312.00 instead of 93.12 (a 100x decimal error) |
 | 3 | Missing customer location | Replace `NULL` with "Unknown" | **13 customers** (1.3%) updated |
-| 4 | Dates stored as text (`dd/mm/yy`) | Convert to `DATE` in a rebuilt table | All 5,000 dates parsed, range 2023-01-01 to 2023-07-28 |
+| 4 | Dates stored as text (`dd/mm/yy`) | Rebuild the table with `STR_TO_DATE(TransactionDate, '%d/%m/%y')` (a plain `CAST` reads `01/01/23` as 2001-01-23) | All 5,000 dates parsed, range 2023-01-01 to 2023-07-28 |
+
+> **Data note:** one customer (ID 668) has an age of 131, which is clearly a data-entry error. Age is not used in the analysis, so it was left as is, but it should be fixed at the source.
 
 > **Impact of the price fix:** the 20 incorrect rows overstated revenue by about **507K**. Uncorrected revenue would have been roughly 1.21M instead of the true **702K**, an inflation of about 72%.
 
@@ -37,7 +39,7 @@ The retail company has seen stagnant growth and declining customer engagement. M
 
 ## 📊 Part 2: Key Results (after cleaning)
 
-**Overall:** 702,004 total revenue · 12,325 units sold · 140.40 average order value · 2.5 units per transaction
+**Overall:** 702,004 total revenue · 5,000 transactions · 12,325 units sold · 140.40 average transaction value · 2.5 units per transaction
 
 ### Product performance (Q5, Q8, Q9)
 - Revenue is **evenly spread** across products. The **top 10 products generate only 10.3%** of revenue (72,102), and the best product (ID 17) is just 1.3% (9,450 from 100 units).
@@ -71,12 +73,12 @@ Beauty & Health sells more units than Clothing but earns less revenue, which poi
 \*July contains only 28 days. Adjusted for days, July's average daily revenue is about 4.6% below June's. Overall, monthly revenue has been flat at around 100K, which matches the "stagnant growth" problem.
 
 ### Customer behavior (Q6, Q12, Q13, Q14, Q15)
-- **989 of 1,000 customers** made at least one purchase. The median customer has 5 transactions and spends about 710.
+- **989 of 1,000 customers** made at least one purchase. The median customer has 5 transactions and spends about 653.
 - **High-frequency customers** (more than 10 transactions and more than 1,000 spent): **18 customers**, **4.6%** of revenue.
 - **Low-frequency customers** (2 or fewer transactions): **130 customers (13%)**: 39 bought once, 91 bought twice. They account for 4.2% of revenue.
 - The top 100 customers (10%) generate **21.8%** of revenue, so spend is only mildly concentrated.
 - **Repeat purchases:** 70 customer-product pairs were bought more than once, across 68 customers.
-- **Loyalty:** 950 customers have a purchase history longer than 0 days, with an average span of about 125 days and a maximum of 208 days. 139 customers span 180+ days.
+- **Loyalty:** 950 customers have a purchase history longer than 0 days, with an average span of about 130 days and a maximum of 208 days. 139 customers span 180+ days.
 
 ### Customer segmentation (Q16)
 Segments are based on total units purchased.
@@ -99,11 +101,13 @@ Segments are based on total units purchased.
 5. **Re-engage the 130 low-frequency customers** with discounts and personalized offers, and run activation campaigns for the **11 customers with no orders**.
 6. **Clear slow-movers** (the bottom 10 products) through bundling or discounting, and reduce their stock.
 7. **Investigate the Feb and Jul dips**, and study what drove the March peak so it can be repeated.
-8. **Make location a required field** at registration.
+8. **Make location a required field** at registration, and add an age range check (one record shows age 131).
 
 ---
 
-- `Business Questions.sql`: all 16 queries
+## 📁 Files
+
+- `Business_Questions.sql`: all 16 queries
 - `sales_transaction.csv`, `customer_profiles.csv`, `product_inventory.csv`: raw data
 
 ## 🚀 Tech Stack
